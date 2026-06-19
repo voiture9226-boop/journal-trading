@@ -422,7 +422,7 @@ async function loadTrades() {
   // 2. Synchroniser avec Notion
   setSyncStatus('syncing');
   try {
-    const data = await notionFetch('/databases/' + NOTION_DB + '/query', 'POST', {
+    const data = await notionFetch('/v1/databases/' + NOTION_DB + '/query', 'POST', {
       sorts: [{ timestamp:'created_time', direction:'descending' }],
       page_size: 100
     });
@@ -455,10 +455,10 @@ async function pushTradeToNotion(t) {
     const props = tradeToNotion(t);
     if (t.notionId) {
       // Mise à jour page existante
-      await notionFetch('/pages/' + t.notionId, 'PATCH', { properties: props });
+      await notionFetch('/v1/pages/' + t.notionId, 'PATCH', { properties: props });
     } else {
       // Créer nouvelle page
-      const page = await notionFetch('/pages', 'POST', {
+      const page = await notionFetch('/v1/pages', 'POST', {
         parent: { database_id: NOTION_DB },
         properties: props
       });
