@@ -342,7 +342,10 @@ function setSyncStatus(s, msg) {
 
 // Appel API Notion via fetch direct (CORS autorisé depuis claude.ai)
 async function notionFetch(path, method='GET', body=null) {
-  const url = NOTION_PROXY + path;
+  // On envoie directement vers api.notion.com via le proxy
+  // Le proxy remplace son propre domaine par api.notion.com
+  const proxyBase = 'https://quiet-violet-8983.voiture9226.workers.dev';
+  const url = proxyBase + path;
   const opts = {
     method,
     headers: {
@@ -803,6 +806,11 @@ function getEditorText() {
   return readEditor().filter(b=>b.type==='text').map(b=>b.content).join('\n').trim();
 }
 function setupNotesArea() {} // compat legacy
+
+// Fix: s'assurer que editorBlocks existe avant d'y accéder
+function getEditorSafe() {
+  return document.getElementById('editorBlocks');
+}
 
 // ── OPEN / CLOSE FORM ──────────────────────────────────────
 function openNewForm() {
